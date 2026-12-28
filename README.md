@@ -39,6 +39,8 @@ npm run dev      # http://localhost:8788
 npm run deploy   # publishes public/ to Cloudflare Workers
 ```
 
+Every push to `main` also publishes the site, through Cloudflare Workers Builds.
+
 ## Layout
 
 | Path | What it is |
