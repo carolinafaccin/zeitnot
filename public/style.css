@@ -1,0 +1,70 @@
+:root {
+  color-scheme: dark;
+  --bg: #171B11; --idle: #2D3225; --idle-ink: #B4B8A6; --live: #FFF8F3; --live-ink: #1F2417;
+  --low: #D94701; --low-ink: #FFFFFF; --out: #5A1C03; --out-ink: #FFD5C2;
+  --ink: #FFF8F3; --muted: #B4B8A6; --line: #454B39; --key: #3B4131; --accent: #F5A078;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.4 system-ui, sans-serif; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+button, select, input { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+h2, h3, p { margin: 0; }
+
+main { display: flex; flex-direction: column; height: 100dvh; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+
+/* The two sides. The one whose clock is running is lit. */
+.side { flex: 1; min-height: 0; min-width: 0; margin: .4rem; border-radius: 1.4rem; background: var(--idle); color: var(--idle-ink); touch-action: none; container-type: size; overflow: hidden; }
+.face { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; }
+#side-1 .face { transform: rotate(180deg); }
+.side.live { background: var(--live); color: var(--live-ink); }
+.side.live.low { background: var(--low); color: var(--low-ink); }
+.side.paused { background: var(--idle); color: var(--ink); box-shadow: inset 0 0 0 3px var(--live); }
+.side.out { background: var(--out); color: var(--out-ink); }
+.time { font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -.03em; line-height: 1; font-size: min(36cqw, 62cqh); }
+.time[data-length="6"], .time[data-length="7"] { font-size: min(25cqw, 62cqh); }
+.time[data-length="5"] { font-size: min(33cqw, 62cqh); }
+.note { min-height: 1.4em; margin-top: .3em; font-size: clamp(1rem, 5cqw, 1.4rem); font-variant-numeric: tabular-nums; }
+
+nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .5rem; padding: 0 .4rem; }
+nav button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.2rem; padding: 0 1rem; border-radius: 1.6rem; white-space: nowrap; }
+nav button:active { background: var(--key); }
+nav button:disabled { opacity: .35; }
+#reset { justify-self: start; gap: .5rem; }
+#reset.asking { background: var(--low); color: var(--low-ink); font-weight: 600; }
+#toggle { min-width: 5rem; background: var(--key); }
+#open-settings { justify-self: end; font-variant-numeric: tabular-nums; }
+svg { width: 1.7rem; height: 1.7rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (orientation: landscape) {
+  main { flex-direction: row-reverse; }
+  #side-1 .face { transform: none; }
+  nav { grid-template: 1fr auto 1fr / auto; padding: .4rem 0; height: 100%; }
+  nav button { justify-self: center !important; }
+  #reset { align-self: start; } #open-settings { align-self: end; }
+  #reset.asking svg { display: none; }
+}
+
+dialog { width: 100%; max-width: 34rem; max-height: 90dvh; margin: auto auto 0; padding: 0; border: 0; border-radius: 1.1rem 1.1rem 0 0; background: #1F2417; color: var(--ink); overflow: hidden; }
+dialog[open] { display: flex; flex-direction: column; }
+dialog::backdrop { background: #000A; }
+#settings-head { display: flex; align-items: center; justify-content: space-between; padding: .5rem 1rem; border-bottom: 1px solid var(--line); }
+h2 { font-size: 1.1rem; }
+h3 { margin-top: .9rem; font-size: .95rem; font-weight: 600; color: var(--muted); }
+#close { min-height: 2.75rem; padding: 0 .5rem; color: var(--accent); font-weight: 600; }
+#settings-body { overflow-y: auto; padding: .75rem 1rem calc(env(safe-area-inset-bottom) + 1rem); }
+#warning { margin-bottom: .6rem; color: var(--accent); }
+#presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); gap: .5rem; }
+#presets button { min-height: 3.2rem; border-radius: .7rem; background: var(--key); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+#presets button[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--accent); }
+.line { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 3.2rem; border-bottom: 1px solid var(--line); }
+.pair { white-space: nowrap; }
+input[type=number], select { min-height: 2.6rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--key); }
+input[type=number] { width: 4.2rem; padding: 0 .5rem; text-align: right; }
+select { max-width: 62%; padding: 0 .4rem; }
+input[type=checkbox] { width: 1.5rem; height: 1.5rem; accent-color: var(--accent); }
+#mode-note { padding-top: .5rem; color: var(--muted); font-size: .92rem; }
+#problem { color: var(--accent); min-height: 1.4em; }
+.go { width: 100%; min-height: 3rem; border-radius: .7rem; background: var(--low); color: var(--low-ink); font-weight: 600; }

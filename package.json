@@ -1,0 +1,14 @@
+{
+  "name": "zeitnot",
+  "version": "1.0.0",
+  "description": "A chess clock for the phone that works offline",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "wrangler dev --port 8788",
+    "test": "node --test",
+    "deploy": "wrangler deploy"
+  }
+}

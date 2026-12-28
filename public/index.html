@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zeitnot</title>
+<meta name="description" content="A chess clock for the phone, with increment and delay. Works offline.">
+<meta name="theme-color" content="#171B11">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zeitnot">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/js/main.js"></script>
+</head>
+<body>
+<main>
+  <button class="side" id="side-1"><span class="face"><span class="time"></span><span class="note"></span></span></button>
+  <nav aria-label="Game">
+    <button id="reset" aria-label="Reset the clock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5M5.6 10a7.5 7.5 0 1 1-.9 5"/></svg><span id="reset-ask" hidden>Reset?</span></button>
+    <button id="toggle" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="toggle-icon" d=""/></svg></button>
+    <button id="open-settings" aria-haspopup="dialog"><span id="control"></span><span aria-hidden="true">&nbsp;▾</span></button>
+  </nav>
+  <button class="side" id="side-0"><span class="face"><span class="time"></span><span class="note"></span></span></button>
+</main>
+<dialog id="settings" aria-labelledby="settings-title">
+  <div id="settings-head"><h2 id="settings-title">Time control</h2><button id="close">Close</button></div>
+  <div id="settings-body">
+    <p id="warning" hidden>Choosing a time ends the current game.</p>
+    <div id="presets"></div>
+    <form id="custom" novalidate>
+      <h3>Custom</h3>
+      <div class="line"><span id="label-0">Each player</span><span class="pair"><input id="min-0" type="number" inputmode="numeric" min="0" max="599" aria-label="Minutes"> min <input id="sec-0" type="number" inputmode="numeric" min="0" max="59" aria-label="Seconds"> s</span></div>
+      <div class="line" id="top-line" hidden><span>Top player</span><span class="pair"><input id="min-1" type="number" inputmode="numeric" min="0" max="599" aria-label="Minutes, top player"> min <input id="sec-1" type="number" inputmode="numeric" min="0" max="59" aria-label="Seconds, top player"> s</span></div>
+      <label class="line">Different times<input id="different" type="checkbox"></label>
+      <label class="line">Bonus per move<span class="pair"><input id="bonus" type="number" inputmode="numeric" min="0" max="600"> s</span></label>
+      <label class="line">Bonus type<select id="mode">
+        <option value="increment">Increment (Fischer)</option>
+        <option value="bronstein">Bronstein</option>
+        <option value="delay">Delay (US)</option>
+      </select></label>
+      <p id="mode-note"></p>
+      <p id="problem" role="alert"></p>
+      <button class="go">Use this time</button>
+    </form>
+    <h3>Feedback</h3>
+    <label class="line">Sound<input id="sound" type="checkbox"></label>
+    <label class="line" id="vibration-line">Vibration<input id="vibration" type="checkbox"></label>
+  </div>
+</dialog>
+<noscript>Zeitnot needs JavaScript to run.</noscript>
+</body>
+</html>
