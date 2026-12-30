@@ -1,7 +1,7 @@
 // The screen: draws the game, listens to the two sides and keeps everything on the device.
 import * as C from './clock.js';
 import { clockText, controlText } from './format.js';
-import { allowSound, keepAwake, signal } from './feedback.js';
+import { allowSound, keepAwake, screenState, signal } from './feedback.js';
 
 const $ = (id) => document.getElementById(id);
 const LOW = 10e3;
@@ -184,6 +184,15 @@ for (const name of ['sound', 'vibration']) {
   $(name).addEventListener('change', () => { options[name] = $(name).checked; store('options', options); });
 }
 $('vibration-line').hidden = !navigator.vibrate;
+const SCREEN_NOTES = {
+  waiting: 'Tap anywhere to keep the screen on.',
+  on: 'The screen stays on while the app is open.',
+  refused: 'The phone refused to keep the screen on. Low Power Mode can cause this.',
+  missing: 'This browser cannot keep the screen on.',
+};
+const drawScreen = () => put($('screen-note'), SCREEN_NOTES[screenState]);
+document.addEventListener('awake', drawScreen);
+drawScreen();
 
 warned = [0, 1].map((side) => C.remaining(game, side, 0) < LOW);
 draw();

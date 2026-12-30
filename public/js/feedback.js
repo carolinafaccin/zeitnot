@@ -33,10 +33,18 @@ export function signal(name, { sound, vibration }, side) {
 
 // Keeps the screen on for as long as the app is in view. The system drops the lock when the
 // page is hidden and may refuse it before the first touch, so this is called on opening, on
-// every return and on every touch.
+// every return and on every touch. If the system drops it at another time, it asks again.
+// `screenState` is waiting, on, refused or missing; an 'awake' event tells when it changes.
+export let screenState = 'waiting';
+function setState(state) { screenState = state; document.dispatchEvent(new Event('awake')); }
 export async function keepAwake() {
   if (document.hidden || asking || (lock && !lock.released)) return;
+  if (!navigator.wakeLock) { setState('missing'); return; }
   asking = true;
-  try { lock = await navigator.wakeLock.request('screen'); } catch { /* not supported, or refused to save battery */ }
+  try {
+    lock = await navigator.wakeLock.request('screen');
+    lock.addEventListener('release', () => { setState('waiting'); setTimeout(keepAwake, 1000); });
+    setState('on');
+  } catch { setState(navigator.userActivation?.hasBeenActive === false ? 'waiting' : 'refused'); }
   asking = false;
 }
