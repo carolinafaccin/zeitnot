@@ -9,6 +9,7 @@ Put the phone beside the board. Each half of the screen belongs to one player, a
 - The button in the middle pauses and resumes. While paused, you can reset the clock or choose another time.
 - The last 20 seconds show tenths, and the half turns orange in the last 10.
 - Leaving the app, locking the phone or taking a call pauses the game, and it is still there when you come back.
+- The screen stays on for as long as the app is open.
 - Held sideways, the two clocks sit side by side, facing the same way.
 
 ## Time controls
