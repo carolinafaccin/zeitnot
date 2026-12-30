@@ -37,6 +37,7 @@ It needs Node 22 or later to run the tests and [Wrangler](https://developers.clo
 ```
 npm test         # clock rules and file checks
 npm run dev      # http://localhost:8788
+npm run stamp    # after changing anything in public/: updates the list in sw.js
 npm run deploy   # publishes public/ to Cloudflare Workers
 ```
 
@@ -50,7 +51,9 @@ Every push to `main` also publishes the site, through Cloudflare Workers Builds.
 | `public/js/format.js` | Times and time controls as text |
 | `public/js/feedback.js` | Sound, vibration and keeping the screen on |
 | `public/js/main.js` | The screen |
-| `public/sw.js` | Offline support; a test checks that it lists every file |
+| `public/sw.js` | Offline support and updates: stores a release whole, or not at all |
+| `public/js/updates.js` | When to move to a new version |
+| `scripts/stamp.mjs` | Lists the published files in `sw.js` |
 | `scripts/icons.mjs` | Draws the icons |
 
 ## Limits
