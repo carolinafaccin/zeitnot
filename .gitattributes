@@ -1,0 +1,3 @@
+# The service worker checks the files byte by byte, so Windows must not change line endings
+* text=auto eol=lf
+*.png binary

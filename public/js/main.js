@@ -2,6 +2,7 @@
 import * as C from './clock.js';
 import { clockText, controlText } from './format.js';
 import { allowSound, keepAwake, screenState, signal } from './feedback.js';
+import { keepUpdated } from './updates.js';
 
 const $ = (id) => document.getElementById(id);
 const LOW = 10e3;
@@ -197,4 +198,4 @@ drawScreen();
 warned = [0, 1].map((side) => C.remaining(game, side, 0) < LOW);
 draw();
 keepAwake();
-navigator.serviceWorker?.register('/sw.js').catch(() => {});
+keepUpdated(() => game.phase === 'running' || game.phase === 'paused');
