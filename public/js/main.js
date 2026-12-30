@@ -81,9 +81,7 @@ function changed() {
   cancelAnimationFrame(frame);
   store('game', game);
   draw();
-  const running = game.phase === 'running';
-  keepAwake(running);
-  if (running) frame = requestAnimationFrame(loop);
+  if (game.phase === 'running') frame = requestAnimationFrame(loop);
 }
 function start(control) {
   game = C.newGame(control);
@@ -111,7 +109,7 @@ sides.forEach(({ button }, side) => {
   button.addEventListener('click', (e) => { if (e.detail === 0 && pressSide(side)) sides[C.other(side)].button.focus(); });
   button.addEventListener('contextmenu', (e) => e.preventDefault());
 });
-for (const type of ['pointerup', 'touchend', 'keydown']) document.addEventListener(type, () => { if (options.sound) allowSound(); });
+for (const type of ['pointerup', 'touchend', 'keydown']) document.addEventListener(type, () => { keepAwake(); if (options.sound) allowSound(); });
 
 $('toggle').addEventListener('click', () => {
   if (game.phase === 'running') return pauseGame();
@@ -134,7 +132,7 @@ $('reset').addEventListener('click', () => {
 
 // Leaving the page (a call, another app, the lock screen) pauses the game: nobody can press
 // a clock that is out of sight, and phones stop timers in the background.
-document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); else keepAwake(); });
 window.addEventListener('pagehide', pauseGame);
 
 // ---- settings ----
@@ -189,4 +187,5 @@ $('vibration-line').hidden = !navigator.vibrate;
 
 warned = [0, 1].map((side) => C.remaining(game, side, 0) < LOW);
 draw();
+keepAwake();
 navigator.serviceWorker?.register('/sw.js').catch(() => {});
